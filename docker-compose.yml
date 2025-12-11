@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # 1. VERİTABANI SERVİSİ
+  mongo_db:
+    image: mongo:latest
+    container_name: sirket_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db # Veriler silinmesin diye yedekleme alanı
+
+  # 2. BACKEND SERVİSİ
+  backend:
+    build: ./backend-app # Bu klasördeki Dockerfile'ı kullan
+    container_name: sirket_backend
+    ports:
+      - "5000:5000"
+    environment:
+      # Burası kritik! Localhost yerine servis adını (mongo_db) yazıyoruz
+      - MONGO_URI=mongodb+srv://guleromerfaruk10_db_user:287137frk@cluster0.tduszbz.mongodb.net/
+    depends_on:
+      - mongo_db # DB açılmadan Backend açılmasın
+
+  # 3. FRONTEND SERVİSİ
+  frontend:
+    build: ./frontend-app
+    container_name: sirket_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Windows dosya sistemi için gerekli ayar
+    stdin_open: true # React'in kapanmaması için
+    depends_on:
+      - backend
+
+# Veri saklama alanı tanımı
+volumes:
+  mongo_data:

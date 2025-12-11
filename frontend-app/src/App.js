@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = "http://localhost:5000/api"; // Backend adresimiz
+// Eğer yayındaysak o adresi kullan, yoksa local'i kullan
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api"; // Backend adresimiz
 
 // --- BÖLÜM 1: GİRİŞ/KAYIT EKRANI ---
 function AuthPage({ onLogin, onRegisterUser, onRegisterCompany, errorMessage }) {
